@@ -20,7 +20,7 @@ public class VariantCreatedEventHandler : IEventHandler<VariantCreatedDomainEven
 
     private async Task CreatePhotosAsync(VariantCreatedDomainEvent notification, CancellationToken cancellationToken = default)
     {
-        if (!notification.SaveVariantPhotoFileInputDtos.Any())
+        if (notification.SaveVariantPhotoFileInputDtos.Count == 0)
         {
             return;
         }

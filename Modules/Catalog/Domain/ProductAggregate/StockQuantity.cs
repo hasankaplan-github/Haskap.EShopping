@@ -7,6 +7,8 @@ public class StockQuantity : ValueObject
 {
     public int Value { get; private set; }
 
+    public static StockQuantity Zero => new(0);
+
     private StockQuantity()
     {}
 
@@ -17,14 +19,27 @@ public class StockQuantity : ValueObject
         Value = value;
     }
 
+    protected override IEnumerable<object> GetEqualityComponents()
+    {
+        yield return Value;
+    }
+
     public bool IsAvailable(int requestedQuantity)
     {
         Guard.Against.Negative(requestedQuantity, nameof(requestedQuantity), "Requested quantity cannot be negative.");
         return Value >= requestedQuantity;
     }
 
-    protected override IEnumerable<object> GetEqualityComponents()
+    public StockQuantity Add(int quantityToAdd)
     {
-        yield return Value;
+        Guard.Against.Negative(quantityToAdd, nameof(quantityToAdd), "Quantity to add cannot be negative.");
+        return new StockQuantity(Value + quantityToAdd);
+    }
+
+    public StockQuantity Subtract(int quantityToSubtract)
+    {
+        Guard.Against.Negative(quantityToSubtract, nameof(quantityToSubtract), "Quantity to subtract cannot be negative.");
+        Guard.Against.Negative(Value - quantityToSubtract, nameof(quantityToSubtract), "Resulting stock quantity cannot be negative.");
+        return new StockQuantity(Value - quantityToSubtract);
     }
 }

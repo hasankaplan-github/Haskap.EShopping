@@ -114,7 +114,7 @@ public class ProductVariant : Entity, IAuditable, ISoftDeletable, IIsActive
     {
         Guard.Against.Null(newPrice, nameof(newPrice));
 
-        OldPrice = Price is null ? Money.Zero : (Money)Price.ShallowCopy();
+        OldPrice = (Money?)Price?.ShallowCopy() ?? Money.Zero;
         Price = newPrice;
     }
 
@@ -124,7 +124,7 @@ public class ProductVariant : Entity, IAuditable, ISoftDeletable, IIsActive
 
         lock (s_stockLock)
         {
-            StockQuantity = new StockQuantity(StockQuantity.Value + quantity);
+            StockQuantity = StockQuantity.Add(quantity);
         }
     }
 
@@ -136,7 +136,7 @@ public class ProductVariant : Entity, IAuditable, ISoftDeletable, IIsActive
         {
             Guard.Against.OutOfRange(quantity, nameof(quantity), 1, StockQuantity.Value, "Not enough stock to sell the requested quantity.");
 
-            StockQuantity = new StockQuantity(StockQuantity.Value - quantity);
+            StockQuantity = StockQuantity.Subtract(quantity);
         }
     }
 
@@ -144,7 +144,7 @@ public class ProductVariant : Entity, IAuditable, ISoftDeletable, IIsActive
     {
         lock (s_stockLock)
         {
-            StockQuantity = new StockQuantity(0);
+            StockQuantity = StockQuantity.Zero;
         }
     }
 

@@ -199,10 +199,7 @@ public class DiscountService : UseCaseService, IDiscountService
             .Select(x => x.Id)
             .FirstOrDefaultAsync(cancellationToken);
 
-        if (specialCouponId == Guid.Empty)
-        {
-            throw new ArgumentException("Kupon kodu geçersiz!", nameof(couponCode));
-        }
+        Guard.Against.NullOrEmpty(specialCouponId, nameof(couponCode), "Kupon kodu geçersiz!");
 
         return specialCouponId;
     }
