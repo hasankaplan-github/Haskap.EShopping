@@ -90,7 +90,7 @@ public class Discount : ValueObject
 
             if (FixedPriceValue.HasValue)
             {
-                discountAmountValue = discountedCount * (minPriceValue - FixedPriceValue.Value);
+                discountAmountValue = (totalQuantity * minPriceValue) - (discountedCount * FixedPriceValue.Value);
             }
             else if (FixedDiscountAmountValue.HasValue)
             {

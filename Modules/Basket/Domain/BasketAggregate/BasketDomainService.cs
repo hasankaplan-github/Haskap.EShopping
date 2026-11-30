@@ -113,7 +113,7 @@ public class BasketDomainService : DomainService
         {
             foreach (var basketItem in ownerAccountsBasket.Items.ToList())
             {
-                if (!(await _stockCheckerService.IsStockAvailableAsync(basketItem.ProductId, basketItem.ProductVariantId, basketItem.Quantity)))
+                if (!await _stockCheckerService.IsStockAvailableAsync(basketItem.ProductId, basketItem.ProductVariantId, basketItem.Quantity))
                 {
                     ownerAccountsBasket!.RemoveItem(basketItem.ProductId, basketItem.ProductVariantId);
                     dbContextNeedsSave = true;
