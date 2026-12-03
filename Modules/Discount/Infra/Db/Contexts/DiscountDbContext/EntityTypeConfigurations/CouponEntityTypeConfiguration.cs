@@ -29,7 +29,26 @@ public class CouponEntityTypeConfiguration : BaseEntityTypeConfiguration<Coupon>
 
         builder.OwnsOne(x => x.UsageCount);
 
-        builder.OwnsOne(x => x.Discount);
+        builder.OwnsOne(x => x.Discount, x =>
+        {
+            x.OwnsOne(y => y.FixedPrice, y =>
+            {
+                y.Ignore(z => z.Id);
+                y.Property(z => z.Currency).HasConversion<string>();
+            });
+
+            x.OwnsOne(y => y.FixedDiscountAmount, y =>
+            {
+                y.Ignore(z => z.Id);
+                y.Property(z => z.Currency).HasConversion<string>();
+            });
+
+            x.OwnsOne(y => y.FixedPricePerDivider, y =>
+            {
+                y.Ignore(z => z.Id);
+                y.Property(z => z.Currency).HasConversion<string>();
+            });
+        });
 
         builder.OwnsOne(x => x.DateRange);
     }

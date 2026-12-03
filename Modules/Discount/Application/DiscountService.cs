@@ -47,9 +47,9 @@ public class DiscountService : UseCaseService, IDiscountService
                 .Where(x => possibleRegularCoupon.IsValid(x.CategoryIds, [(x.ProductId, x.VariantId)], basketTotalAmount, _timeProvider))
                 .ToList();
 
-            var minPriceValue = basketItems.Min(x => x.Price.Value);
+            var minPrice = new Money(basketItems.Min(x => x.Price.Value));
             var totalQuantity = basketItems.Sum(x => x.Quantity);
-            var possibleDiscountAmount = possibleRegularCoupon.Discount.GetDiscountAmount(minPriceValue, totalQuantity);
+            var possibleDiscountAmount = possibleRegularCoupon.Discount.GetDiscountAmount(minPrice, totalQuantity);
 
             if (possibleDiscountAmount == Money.Zero && !possibleRegularCoupon.Discount.IsFreeShippingDiscount)
             {
@@ -128,9 +128,9 @@ public class DiscountService : UseCaseService, IDiscountService
                 continue;
             }
 
-            var minPriceValue = basketItems.Min(x => x.Price.Value);
+            var minPrice = new Money(basketItems.Min(x => x.Price.Value));
             var totalQuantity = basketItems.Sum(x => x.Quantity);
-            var possibleDiscountAmount = possibleSpecialCoupon.Discount.GetDiscountAmount(minPriceValue, totalQuantity);
+            var possibleDiscountAmount = possibleSpecialCoupon.Discount.GetDiscountAmount(minPrice, totalQuantity);
 
             if (possibleDiscountAmount == Money.Zero && !possibleSpecialCoupon.Discount.IsFreeShippingDiscount)
             {

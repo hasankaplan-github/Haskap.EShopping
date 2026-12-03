@@ -18,7 +18,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
 #pragma warning disable 612, 618
             modelBuilder
                 .HasDefaultSchema("discount")
-                .HasAnnotation("ProductVersion", "10.0.10")
+                .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -157,7 +157,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
 
             modelBuilder.Entity("Modules.Discount.Domain.CouponAggregate.Coupon", b =>
                 {
-                    b.OwnsOne("Haskap.EShopping.Domain.Common.Money", "BasketMinTotalAmount", b1 =>
+                    b.OwnsOne("Haskap.DddBase.Domain.Common.Money", "BasketMinTotalAmount", b1 =>
                         {
                             b1.Property<Guid>("CouponId")
                                 .HasColumnType("uuid")
@@ -210,14 +210,6 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                                 .HasColumnType("uuid")
                                 .HasColumnName("id");
 
-                            b1.Property<decimal?>("FixedDiscountAmountValue")
-                                .HasColumnType("numeric")
-                                .HasColumnName("discount_fixed_discount_amount_value");
-
-                            b1.Property<decimal?>("FixedPriceValue")
-                                .HasColumnType("numeric")
-                                .HasColumnName("discount_fixed_price_value");
-
                             b1.Property<bool>("IsFreeShippingDiscount")
                                 .HasColumnType("boolean")
                                 .HasColumnName("discount_is_free_shipping_discount");
@@ -237,6 +229,87 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                             b1.WithOwner()
                                 .HasForeignKey("CouponId")
                                 .HasConstraintName("fk_coupon_coupon_id");
+
+                            b1.OwnsOne("Haskap.DddBase.Domain.Common.Money", "FixedDiscountAmount", b2 =>
+                                {
+                                    b2.Property<Guid>("DiscountCouponId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("id");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("discount_fixed_discount_amount_currency");
+
+                                    b2.Property<decimal>("Value")
+                                        .HasColumnType("numeric")
+                                        .HasColumnName("discount_fixed_discount_amount_value");
+
+                                    b2.HasKey("DiscountCouponId");
+
+                                    b2.ToTable("coupon", "discount");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DiscountCouponId")
+                                        .HasConstraintName("fk_coupon_coupon_id");
+                                });
+
+                            b1.OwnsOne("Haskap.DddBase.Domain.Common.Money", "FixedPrice", b2 =>
+                                {
+                                    b2.Property<Guid>("DiscountCouponId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("id");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("discount_fixed_price_currency");
+
+                                    b2.Property<decimal>("Value")
+                                        .HasColumnType("numeric")
+                                        .HasColumnName("discount_fixed_price_value");
+
+                                    b2.HasKey("DiscountCouponId");
+
+                                    b2.ToTable("coupon", "discount");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DiscountCouponId")
+                                        .HasConstraintName("fk_coupon_coupon_id");
+                                });
+
+                            b1.OwnsOne("Haskap.DddBase.Domain.Common.Money", "FixedPricePerDivider", b2 =>
+                                {
+                                    b2.Property<Guid>("DiscountCouponId")
+                                        .HasColumnType("uuid")
+                                        .HasColumnName("id");
+
+                                    b2.Property<string>("Currency")
+                                        .IsRequired()
+                                        .HasColumnType("text")
+                                        .HasColumnName("discount_fixed_price_per_divider_currency");
+
+                                    b2.Property<decimal>("Value")
+                                        .HasColumnType("numeric")
+                                        .HasColumnName("discount_fixed_price_per_divider_value");
+
+                                    b2.HasKey("DiscountCouponId");
+
+                                    b2.ToTable("coupon", "discount");
+
+                                    b2.WithOwner()
+                                        .HasForeignKey("DiscountCouponId")
+                                        .HasConstraintName("fk_coupon_coupon_id");
+                                });
+
+                            b1.Navigation("FixedDiscountAmount")
+                                .IsRequired();
+
+                            b1.Navigation("FixedPrice")
+                                .IsRequired();
+
+                            b1.Navigation("FixedPricePerDivider")
+                                .IsRequired();
                         });
 
                     b.OwnsOne("Modules.Discount.Domain.CouponAggregate.UsageCount", "UsageCount", b1 =>
