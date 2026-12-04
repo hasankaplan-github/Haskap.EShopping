@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\Domain\Haskap.EShopping.Domain\Haskap.EShopping.Domain.csproj" />
+    <ProjectReference Include="..\Domain.Shared\Domain.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

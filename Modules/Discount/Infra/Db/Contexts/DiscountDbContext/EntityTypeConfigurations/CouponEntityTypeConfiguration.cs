@@ -1,4 +1,5 @@
-﻿using Haskap.DddBase.Infra.Db.Contexts.EfCoreContext.EntityTypeConfigurations;
+﻿using Haskap.DddBase.Domain.Common;
+using Haskap.DddBase.Infra.Db.Contexts.EfCoreContext.EntityTypeConfigurations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Modules.Discount.Domain.CouponAggregate;
@@ -29,26 +30,25 @@ public class CouponEntityTypeConfiguration : BaseEntityTypeConfiguration<Coupon>
 
         builder.OwnsOne(x => x.UsageCount);
 
-        builder.OwnsOne(x => x.Discount, x =>
+        builder.OwnsOne(typeof(DiscountContainer), "_discountContainer", x =>
         {
-            x.OwnsOne(y => y.FixedPrice, y =>
+            x.Property("_discountType").HasColumnName("discount_type").HasConversion<string>();
+
+            x.Property("_quantityDivider").HasColumnName("discount_quantity_divider");
+
+            x.OwnsOne(typeof(Money), "_fixedAmount", y =>
             {
-                y.Ignore(z => z.Id);
-                y.Property(z => z.Currency).HasConversion<string>();
+                y.Ignore("Id");
+                y.Property("Value").HasColumnName("discount_fixed_amount_value");
+                y.Property("Currency").HasColumnName("discount_fixed_amount_currency").HasConversion<string>();
             });
 
-            x.OwnsOne(y => y.FixedDiscountAmount, y =>
-            {
-                y.Ignore(z => z.Id);
-                y.Property(z => z.Currency).HasConversion<string>();
-            });
+            x.Property("_percentage").HasColumnName("discount_percentage");
 
-            x.OwnsOne(y => y.FixedPricePerDivider, y =>
-            {
-                y.Ignore(z => z.Id);
-                y.Property(z => z.Currency).HasConversion<string>();
-            });
+            x.Ignore("Discount");
         });
+
+        builder.Ignore(x => x.Discount);
 
         builder.OwnsOne(x => x.DateRange);
     }

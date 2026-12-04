@@ -284,7 +284,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                                 .HasColumnType("uuid")
                                 .HasColumnName("id");
 
-                            b1.Property<decimal?>("FixedDiscountAmount")
+                            b1.Property<decimal?>("FixedAmount")
                                 .HasColumnType("numeric")
                                 .HasColumnName("discount_fixed_discount_amount_value");
 
@@ -424,7 +424,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                                 .HasColumnType("uuid")
                                 .HasColumnName("id");
 
-                            b1.Property<decimal?>("FixedDiscountAmount")
+                            b1.Property<decimal?>("FixedAmount")
                                 .HasColumnType("numeric")
                                 .HasColumnName("discount_fixed_discount_amount_value");
 

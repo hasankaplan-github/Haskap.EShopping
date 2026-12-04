@@ -233,7 +233,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                                 .HasForeignKey("CouponId")
                                 .HasConstraintName("fk_coupon_coupon_id");
 
-                            b1.OwnsOne("Haskap.DddBase.Domain.Common.Money", "FixedDiscountAmount", b2 =>
+                            b1.OwnsOne("Haskap.DddBase.Domain.Common.Money", "FixedAmount", b2 =>
                                 {
                                     b2.Property<Guid>("DiscountCouponId")
                                         .HasColumnType("uuid")
@@ -305,7 +305,7 @@ namespace Modules.Discount.Infra.Db.Contexts.DiscountDbContext.Migrations
                                         .HasConstraintName("fk_coupon_coupon_id");
                                 });
 
-                            b1.Navigation("FixedDiscountAmount")
+                            b1.Navigation("FixedAmount")
                                 .IsRequired();
 
                             b1.Navigation("FixedPrice")

@@ -14,7 +14,13 @@ public class Coupon : AggregateRoot, IIsActive
     public string? Description { get; set; }
     public Money BasketMinTotalAmount { get; private set; }
     public UsageCount UsageCount { get; private set; }
-    public Discount Discount { get; private set; }
+    private DiscountContainer _discountContainer = new();
+    public Discount Discount
+    {
+        get => _discountContainer.Discount;
+        set => _discountContainer.Discount = value;
+    }
+    //public Discount Discount { get; private set; }
     public DateRange DateRange { get; private set; }
     public bool IsActive { get; set; }
 

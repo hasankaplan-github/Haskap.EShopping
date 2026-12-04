@@ -49,9 +49,10 @@ public class DiscountService : UseCaseService, IDiscountService
 
             var minPrice = new Money(basketItems.Min(x => x.Price.Value));
             var totalQuantity = basketItems.Sum(x => x.Quantity);
-            var possibleDiscountAmount = possibleRegularCoupon.Discount.GetDiscountAmount(minPrice, totalQuantity);
+            var totalPrice = new Money(basketItems.Sum(x => x.Total.Value));
+            var possibleDiscountAmount = possibleRegularCoupon.Discount.Calculate(minPrice, totalQuantity, totalPrice);
 
-            if (possibleDiscountAmount == Money.Zero && !possibleRegularCoupon.Discount.IsFreeShippingDiscount)
+            if (possibleDiscountAmount == Money.Zero && possibleRegularCoupon.Discount is not FreeShippingDiscount)
             {
                 continue;
             }
@@ -61,7 +62,7 @@ public class DiscountService : UseCaseService, IDiscountService
 
         foreach (var discountElement in discountElements.OrderByDescending(x => x.PossibleDiscountAmount.Value))
         {
-            if (discountElement.PossibleRegularCoupon.Discount.IsFreeShippingDiscount)
+            if (discountElement.PossibleRegularCoupon.Discount is FreeShippingDiscount)
             {
                 basketOutput.HasFreeShippingCoupon = true;
                 continue;
@@ -130,9 +131,10 @@ public class DiscountService : UseCaseService, IDiscountService
 
             var minPrice = new Money(basketItems.Min(x => x.Price.Value));
             var totalQuantity = basketItems.Sum(x => x.Quantity);
-            var possibleDiscountAmount = possibleSpecialCoupon.Discount.GetDiscountAmount(minPrice, totalQuantity);
+            var totalPrice = new Money(basketItems.Sum(x => x.Total.Value));
+            var possibleDiscountAmount = possibleSpecialCoupon.Discount.Calculate(minPrice, totalQuantity, totalPrice);
 
-            if (possibleDiscountAmount == Money.Zero && !possibleSpecialCoupon.Discount.IsFreeShippingDiscount)
+            if (possibleDiscountAmount == Money.Zero && possibleSpecialCoupon.Discount is not FreeShippingDiscount)
             {
                 continue;
             }
@@ -142,7 +144,7 @@ public class DiscountService : UseCaseService, IDiscountService
 
         foreach (var discountElement in discountElements.OrderByDescending(x => x.PossibleDiscountAmount.Value))
         {
-            if (discountElement.PossibleSpecialCoupon.Discount.IsFreeShippingDiscount)
+            if (discountElement.PossibleSpecialCoupon.Discount is FreeShippingDiscount)
             {
                 basketOutput.HasFreeShippingCoupon = true;
                 continue;
