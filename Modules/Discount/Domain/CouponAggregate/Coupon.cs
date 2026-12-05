@@ -51,7 +51,7 @@ public class Coupon : AggregateRoot, IIsActive
             IsActive &&
             UsageCount.CanIncrement() &&
             DateRange.IsInRange(timeProvider.GetUtcNow().DateTime) &&
-            BasketMinTotalAmount.Value <= basketTotalAmount.Value &&
+            BasketMinTotalAmount <= basketTotalAmount &&
             (_categories.Count == 0 || _categories.Any(c => categoryIds.Contains(c.CategoryId))) &&
             (_selectedProductVariants.Count == 0 || _selectedProductVariants.Any(p => productVariantIds.Contains((p.ProductId, p.VariantId))));
     }
