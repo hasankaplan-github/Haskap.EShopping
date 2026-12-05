@@ -18,7 +18,7 @@ public class Coupon : AggregateRoot, IIsActive
     public Discount Discount
     {
         get => _discountContainer.Discount;
-        set => _discountContainer.Discount = value;
+        private set => _discountContainer.Discount = value;
     }
     //public Discount Discount { get; private set; }
     public DateRange DateRange { get; private set; }
